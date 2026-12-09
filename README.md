@@ -49,7 +49,7 @@ expense-tracker/
 
 1. Download or clone this repository:
    ```bash
-   git clone https://github.com/YOUR-USERNAME/expense-tracker.git
+   git clone https://github.com/LikhithKodali9/expense-tracker.git
    ```
 2. Open the folder and double-click `index.html`. That's it, no install needed.
 
@@ -74,8 +74,8 @@ expense-tracker/
 ## 👤 Author
 
 **Your Name**
-- GitHub: [@YOUR-USERNAME](https://github.com/YOUR-USERNAME)
-- LinkedIn: [your-profile](https://www.linkedin.com/in/your-profile)
+- GitHub: [@YOUR-USERNAME](https://github.com/LikhithKodali9)
+- LinkedIn: [your-profile](https://www.linkedin.com/in/kodali-venkata-likhith/)
 
 ---
 
