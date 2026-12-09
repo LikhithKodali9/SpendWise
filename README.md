@@ -2,7 +2,7 @@
 
 A clean, responsive website for tracking daily spending, built with **plain HTML, CSS and JavaScript**. No frameworks, no server, no sign-up. Your data is saved in your own browser.
 
-🔗 **Live demo:** https://likhithkodali9.github.io/SpendWise/#home 
+🔗 **Live demo:** https://likhithkodali9.github.io/SpendWise/
 
 
 
