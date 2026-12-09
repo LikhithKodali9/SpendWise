@@ -74,8 +74,8 @@ expense-tracker/
 ## 👤 Author
 
 **Your Name**
-- GitHub: [@YOUR-USERNAME](https://github.com/LikhithKodali9)
-- LinkedIn: [your-profile](https://www.linkedin.com/in/kodali-venkata-likhith/)
+- GitHub: https://github.com/LikhithKodali9
+- LinkedIn: https://www.linkedin.com/in/kodali-venkata-likhith/ 
 
 ---
 
