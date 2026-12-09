@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!--
+  SpendWise: Personal Expense Tracker
+  ------------------------------------
+  This is the main page of the website. It holds the STRUCTURE (HTML).
+  - style.css  holds the LOOK (colors, layout, fonts)
+  - script.js  holds the BEHAVIOUR (adding, deleting, saving expenses)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Makes the site look right on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SpendWise is a free, simple personal expense tracker that runs in your browser." />
+  <title>SpendWise | Personal Expense Tracker</title>
+
+  <!-- Small emoji icon shown in the browser tab -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💸</text></svg>" />
+
+  <!-- Our stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ============================ HEADER / NAVBAR ============================ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">💸 Spend<span>Wise</span></a>
+
+      <!-- Links to each section of the page -->
+      <nav id="nav-links" class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#tracker">Tracker</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Dark mode switch -->
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+        <!-- Hamburger menu, only visible on small screens -->
+        <button id="menu-toggle" class="icon-btn menu-btn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================ HERO SECTION ============================ -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Free · Private · No sign-up</p>
+          <h1>Take control of your <span class="highlight">money</span>, one expense at a time.</h1>
+          <p class="lead">
+            SpendWise helps you record daily spending, see where your money goes
+            by category, and keep everything saved right in your browser.
+          </p>
+          <div class="hero-buttons">
+            <a href="#tracker" class="btn btn-primary">Start tracking</a>
+            <a href="#features" class="btn btn-ghost">See features</a>
+          </div>
+        </div>
+
+        <!-- Small live stats card. The numbers are filled in by script.js -->
+        <div class="hero-card">
+          <h3>Your snapshot</h3>
+          <div class="snapshot">
+            <div>
+              <span class="snap-label">Total spent</span>
+              <span class="snap-value" id="hero-total">0</span>
+            </div>
+            <div>
+              <span class="snap-label">Expenses</span>
+              <span class="snap-value" id="hero-count">0</span>
+            </div>
+            <div>
+              <span class="snap-label">Top category</span>
+              <span class="snap-value" id="hero-top">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ TRACKER APP ============================ -->
+    <section id="tracker" class="section">
+      <div class="container">
+        <h2 class="section-title">Expense Tracker</h2>
+        <p class="section-sub">Add what you spent, and SpendWise does the maths for you.</p>
+
+        <!-- Summary cards -->
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span class="summary-label">Total spent</span>
+            <span class="summary-value" id="total-amount">0</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">This month</span>
+            <span class="summary-value" id="month-amount">0</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Number of expenses</span>
+            <span class="summary-value" id="expense-count">0</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Biggest expense</span>
+            <span class="summary-value" id="biggest-expense">0</span>
+          </div>
+        </div>
+
+        <div class="tracker-grid">
+          <!-- ---------- Left column: form + chart ---------- -->
+          <div class="panel">
+            <h3>Add an expense</h3>
+
+            <form id="expense-form" novalidate>
+              <label for="expense-name">What did you buy?</label>
+              <input type="text" id="expense-name" placeholder="e.g. Coffee" maxlength="40" />
+
+              <div class="form-row">
+                <div>
+                  <label for="expense-amount">Amount</label>
+                  <input type="number" id="expense-amount" placeholder="0.00" min="0" step="0.01" />
+                </div>
+                <div>
+                  <label for="expense-date">Date</label>
+                  <input type="date" id="expense-date" />
+                </div>
+              </div>
+
+              <label for="expense-category">Category</label>
+              <select id="expense-category">
+                <option value="Food">🍔 Food</option>
+                <option value="Transport">🚌 Transport</option>
+                <option value="Shopping">🛍️ Shopping</option>
+                <option value="Bills">💡 Bills</option>
+                <option value="Entertainment">🎬 Entertainment</option>
+                <option value="Health">💊 Health</option>
+                <option value="Other">📦 Other</option>
+              </select>
+
+              <!-- Error message appears here if the form is filled wrongly -->
+              <p id="form-error" class="form-error" role="alert"></p>
+
+              <button type="submit" class="btn btn-primary btn-full">+ Add expense</button>
+            </form>
+
+            <h3 class="mt">Spending by category</h3>
+            <!-- Bars are created by script.js -->
+            <div id="category-chart" class="chart"></div>
+          </div>
+
+          <!-- ---------- Right column: list of expenses ---------- -->
+          <div class="panel">
+            <div class="list-header">
+              <h3>Your expenses</h3>
+              <div class="list-controls">
+                <label for="currency-select" class="sr-only">Currency</label>
+                <select id="currency-select" title="Currency">
+                  <option value="$">$ USD</option>
+                  <option value="₹">₹ INR</option>
+                  <option value="€">€ EUR</option>
+                  <option value="£">£ GBP</option>
+                </select>
+                <label for="filter-category" class="sr-only">Filter by category</label>
+                <select id="filter-category" title="Filter by category">
+                  <option value="All">All categories</option>
+                  <option value="Food">Food</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Bills">Bills</option>
+                  <option value="Entertainment">Entertainment</option>
+                  <option value="Health">Health</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <input type="search" id="search-box" class="search" placeholder="🔍 Search expenses..." />
+
+            <!-- The list starts empty; script.js fills it in -->
+            <ul id="expense-list" class="expense-list"></ul>
+
+            <!-- Shown only when there is nothing to display -->
+            <p id="empty-state" class="empty-state">No expenses yet. Add your first one! 🎉</p>
+
+            <div class="list-footer">
+              <span>Showing: <strong id="filtered-total">0</strong></span>
+              <div class="list-footer-buttons">
+                <button id="export-btn" class="btn btn-ghost btn-small">⬇ Export CSV</button>
+                <button id="clear-btn" class="btn btn-danger btn-small">Clear all</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ FEATURES ============================ -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Features</h2>
+        <p class="section-sub">Everything you need, nothing you don't.</p>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon">➕</div>
+            <h3>Quick entry</h3>
+            <p>Add an expense with a name, amount, date and category in seconds.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">📊</div>
+            <h3>Category chart</h3>
+            <p>See at a glance which categories eat up most of your money.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🔍</div>
+            <h3>Search &amp; filter</h3>
+            <p>Find any expense by name or narrow the list down to one category.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">💾</div>
+            <h3>Auto save</h3>
+            <p>Your data is saved in your browser, so it is still there tomorrow.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🌙</div>
+            <h3>Dark mode</h3>
+            <p>Easy on the eyes at night. Your choice is remembered.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">⬇️</div>
+            <h3>Export to CSV</h3>
+            <p>Download your expenses and open them in Excel or Google Sheets.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ HOW IT WORKS ============================ -->
+    <section id="how" class="section">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-sub">Three simple steps.</p>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>Add</h3>
+            <p>Type what you bought, how much it cost and pick a category.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>Review</h3>
+            <p>Check your totals, the monthly figure and the category chart.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>Improve</h3>
+            <p>Spot where you overspend and make smarter choices next month.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================ ABOUT ============================ -->
+    <section id="about" class="section section-alt">
+      <div class="container about">
+        <div>
+          <h2 class="section-title left">About this project</h2>
+          <p>
+            SpendWise is a beginner-friendly portfolio project built with plain
+            <strong>HTML</strong>, <strong>CSS</strong> and <strong>JavaScript</strong>.
+            No frameworks, no server and no database. Your data never leaves your device;
+            it is stored with the browser's <code>localStorage</code>.
+          </p>
+          <p>
+            It shows core web development skills: page layout, responsive design,
+            DOM manipulation, form validation, events, and saving data.
+          </p>
+        </div>
+        <div class="tech-list">
+          <span class="tech">HTML5</span>
+          <span class="tech">CSS3</span>
+          <span class="tech">JavaScript (ES6)</span>
+          <span class="tech">localStorage</span>
+          <span class="tech">Responsive design</span>
+          <span class="tech">GitHub Pages</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>💸 <strong>SpendWise</strong> · Built by <span>Your Name</span></p>
+      <p class="footer-links">
+        <!-- Replace these # links with your own profile links -->
+        <a href="#" target="_blank" rel="noopener">GitHub</a>
+        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#home">Back to top ↑</a>
+      </p>
+      <p class="copyright">© <span id="year"></span> SpendWise. Made for learning.</p>
+    </div>
+  </footer>
+
+  <!-- Small pop-up message (e.g. "Expense added") -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Our JavaScript. Loaded at the end so the HTML exists before the script runs. -->
+  <script src="script.js"></script>
+</body>
+</html>
